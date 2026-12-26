@@ -121,16 +121,19 @@ function renderFilteredServices(cat) {
 }
 
 // 4. WhatsApp Booking Helpers
-function bookGeneral() {
+function openWhatsApp(messageText) {
   const cleanNumber = String(APP_CONFIG.whatsappNumber).replace(/\D/g, "");
-  const msg = encodeURIComponent(`Hello ${APP_CONFIG.businessName}, I would like to make an inquiry/booking.`);
-  window.open("https://whatsapp.com" + cleanNumber + "&text=" + msg, "_blank");
+  const encodedMsg = encodeURIComponent(messageText);
+  const waUrl = ["https://", "wa.me/", cleanNumber, "?text=", encodedMsg].join("");
+  window.location.href = waUrl;
+}
+
+function bookGeneral() {
+  openWhatsApp("Hello " + APP_CONFIG.businessName + ", I would like to make an inquiry/booking.");
 }
 
 function bookItem(title, price) {
-  const cleanNumber = String(APP_CONFIG.whatsappNumber).replace(/\D/g, "");
-  const msg = encodeURIComponent(`Hello ${APP_CONFIG.businessName}, I am interested in booking: *${title}* (${price}). Is it available?`);
-  window.open("https://whatsapp.com" + cleanNumber + "&text=" + msg, "_blank");
+  openWhatsApp("Hello " + APP_CONFIG.businessName + ", I am interested in booking: *" + title + "* (" + price + "). Is it available?");
 }
 
 // 5. Navigation & Modal
