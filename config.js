@@ -1,0 +1,12 @@
+const APP_CONFIG = {
+  businessName: "Jan Gardens Hotel",
+  locationTag: "Kayunga-Namagabi opp.Ham garden. Uganda",
+  tagline: "Serene Gardens, Luxury Rooms & Unforgettable Events",
+  themeColor: "#1b5e20",
+  accentColor: "#f59e0b",
+  whatsappNumber: "256700000000",
+  phoneNumber: "+256700000000",
+  heroImage: "https://unsplash.com",
+  mapEmbedUrl: "https://google.com",
+  API_URL: "https://script.google.com/macros/s/AKfycbwmJVir69a5YFnu2s7oZ5RL_BpIrktHpudx1lXeT9WpCuPLC65OVPFytVlAWxUUBPERPw/exec"
+};

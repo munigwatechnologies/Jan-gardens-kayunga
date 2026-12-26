@@ -1,0 +1,16 @@
+{
+  "name": "Jan Gardens Hotel",
+  "short_name": "Jan Gardens",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#1b5e20",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

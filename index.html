@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Gardens Hotel</title>
+  <link rel="manifest" href="manifest.json" />
+    <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231b5e20'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='55' font-weight='bold' fill='%23ffffff'%3EJG%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top App Bar -->
+  <header class="top-bar">
+    <div>
+      <h1 id="nav-title">Loading...</h1>
+      <span id="nav-location" class="sub-loc"></span>
+    </div>
+    <button id="install-btn" class="btn-install" style="display:none;">+ Install App</button>
+  </header>
+
+  <!-- Promo Ticker (from Google Sheet Settings) -->
+  <div id="promo-banner" class="promo-bar" style="display:none;"></div>
+
+  <!-- Main Content Screens -->
+  <main id="app-content">
+    
+    <!-- VIEW 1: HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero" id="hero-box">
+        <div class="hero-overlay">
+          <h2 id="hero-name"></h2>
+          <p id="hero-tagline"></p>
+          <button class="btn-primary" onclick="bookGeneral()">Book via WhatsApp</button>
+        </div>
+      </div>
+
+      <h3 class="section-heading">Featured Rooms & Services</h3>
+      <div id="home-featured" class="card-grid">
+        <p class="loading-text">Loading live rates...</p>
+      </div>
+
+      <h3 class="section-heading">Latest Updates & Events</h3>
+      <div id="home-blog" class="card-grid"></div>
+    </section>
+
+    <!-- VIEW 2: SERVICES / ROOMS / MENU -->
+    <section id="view-services" class="view">
+      <h2 class="page-title">Rooms, Gardens & Dining</h2>
+      <div id="category-pills" class="pills"></div>
+      <div id="all-services" class="card-grid"></div>
+    </section>
+
+    <!-- VIEW 3: BLOG & EVENTS -->
+    <section id="view-blog" class="view">
+      <h2 class="page-title">News, Blog & Events</h2>
+      <div id="all-blog" class="card-grid"></div>
+    </section>
+
+    <!-- VIEW 4: CONTACT & MAP -->
+    <section id="view-contact" class="view">
+      <h2 class="page-title">Visit & Contact Us</h2>
+      <div class="contact-card">
+        <p id="contact-name" class="bold-lg"></p>
+        <p id="contact-loc"></p>
+        <div class="contact-actions">
+          <a id="call-link" href="#" class="btn-outline">📞 Call Directly</a>
+          <button class="btn-primary" onclick="bookGeneral()">💬 Chat on WhatsApp</button>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe id="map-frame" width="100%" height="260" style="border:0;" loading="lazy"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Blog Full-Article Modal -->
+  <div id="article-modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="document.getElementById('article-modal').style.display='none'">✕</button>
+      <img id="modal-img" src="" alt="" />
+      <span id="modal-date" class="badge"></span>
+      <h2 id="modal-title"></h2>
+      <p id="modal-body"></p>
+    </div>
+  </div>
+
+  <!-- Bottom Mobile App Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('home', this)"><span>🏠</span>Home</button>
+    <button class="nav-item" onclick="switchTab('services', this)"><span>🛏️</span>Explore</button>
+    <button class="nav-item" onclick="switchTab('blog', this)"><span>📰</span>Updates</button>
+    <button class="nav-item" onclick="switchTab('contact', this)"><span>📍</span>Contact</button>
+  </nav>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
