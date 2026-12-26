@@ -133,11 +133,6 @@ function bookItem(title, price) {
   window.open("https://whatsapp.com" + cleanNumber + "&text=" + msg, "_blank");
 }
 
-function bookItem(title, price) {
-  const msg = encodeURIComponent(`Hello ${APP_CONFIG.businessName}, I am interested in booking: *${title}* (${price}). Is it available?`);
-  window.open(`https://wa.me{APP_CONFIG.whatsappNumber}?text=${msg}`, "_blank");
-}
-
 // 5. Navigation & Modal
 function switchTab(viewName, btn) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
