@@ -122,8 +122,15 @@ function renderFilteredServices(cat) {
 
 // 4. WhatsApp Booking Helpers
 function bookGeneral() {
+  const cleanNumber = String(APP_CONFIG.whatsappNumber).replace(/\D/g, "");
   const msg = encodeURIComponent(`Hello ${APP_CONFIG.businessName}, I would like to make an inquiry/booking.`);
-  window.open(`https://wa.me{APP_CONFIG.whatsappNumber}?text=${msg}`, "_blank");
+  window.open("https://wa.me" + cleanNumber + "?text=" + msg, "_blank");
+}
+
+function bookItem(title, price) {
+  const cleanNumber = String(APP_CONFIG.whatsappNumber).replace(/\D/g, "");
+  const msg = encodeURIComponent(`Hello ${APP_CONFIG.businessName}, I am interested in booking: *${title}* (${price}). Is it available?`);
+  window.open("https://wa.me" + cleanNumber + "?text=" + msg, "_blank");
 }
 
 function bookItem(title, price) {
