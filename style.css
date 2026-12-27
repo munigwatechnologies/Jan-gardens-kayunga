@@ -34,7 +34,22 @@ body { background: var(--bg); color: var(--text); padding-bottom: 75px; }
   background: var(--accent); color: #111; border: none; padding: 7px 12px;
   border-radius: 20px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
 }
-
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-share {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
 .promo-bar {
   background: #fef3c7; color: #92400e; text-align: center;
   padding: 8px 12px; font-size: 0.85rem; font-weight: 600;
