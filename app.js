@@ -137,6 +137,24 @@ function bookItem(title, price) {
   openWhatsApp("Hello " + APP_CONFIG.businessName + ", I am interested in booking: *" + title + "* (" + price + "). Is it available?");
 }
 
+function shareApp() {
+  const shareTitle = APP_CONFIG.businessName;
+  const shareText = "Check out " + APP_CONFIG.businessName + " (" + APP_CONFIG.locationTag + ") - rooms, gardens, updates & quick booking:";
+  const shareUrl = window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: shareTitle,
+      text: shareText,
+      url: shareUrl
+    }).catch(() => {});
+  } else {
+    const fullMsg = encodeURIComponent(shareText + " " + shareUrl);
+    const waShare = ["https://", "wa.me/", "?text=", fullMsg].join("");
+    window.location.href = waShare;
+  }
+}
+
 // 5. Navigation & Modal
 function switchTab(viewName, btn) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
