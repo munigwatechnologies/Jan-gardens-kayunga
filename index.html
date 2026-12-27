@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="debug-box" style="display:none; background:#fee2e2; color:#991b1b; padding:10px; font-size:12px; font-weight:bold;"></div>
+  <script>
+    window.onerror = function(msg, url, line) {
+      var b = document.getElementById("debug-box");
+      b.style.display = "block";
+      b.textContent = "Error on line " + line + " (" + url.split('/').pop() + "): " + msg;
+    };
+  </script>
 
     <!-- Top App Bar -->
   <header class="top-bar">
