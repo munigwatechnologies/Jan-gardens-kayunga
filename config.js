@@ -1,4 +1,3 @@
-
   const APP_CONFIG = {
   businessName: "Jan Gardens Hotel",
   logoUrl: "./icon.png",
