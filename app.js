@@ -15,6 +15,7 @@ document.getElementById("contact-name").textContent = APP_CONFIG.businessName;
 document.getElementById("contact-loc").textContent = APP_CONFIG.locationTag;
 document.getElementById("call-link").href = `tel:${APP_CONFIG.phoneNumber}`;
 document.getElementById("map-frame").src = APP_CONFIG.mapEmbedUrl;
+document.getElementById("app-qr").src = "https://qrserver.com" + encodeURIComponent(window.location.href);
 
 // 2. Fetch Live Data from Google Sheets
 async function loadSheetData() {
