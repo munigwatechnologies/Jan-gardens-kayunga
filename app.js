@@ -209,7 +209,23 @@ function switchTab(viewName, btn) {
 function openArticle(index) {
   const post = appData.blog[index];
   if (!post) return;
-  document.getElementById("modal-img").src = post.ImageURL || "./event1.jpg";
+  const modalImg = document.getElementById("modal-img");
+  let modalVid = document.getElementById("modal-vid");
+  if (!modalVid) {
+    modalVid = document.createElement("div");
+    modalVid.id = "modal-vid";
+    modalImg.parentNode.insertBefore(modalVid, modalImg);
+  }
+
+  if (post.VideoURL) {
+    modalVid.innerHTML = getVideoEmbed(post.VideoURL, post.ImageURL);
+    modalImg.style.display = "none";
+  } else {
+    modalVid.innerHTML = "";
+    modalImg.src = post.ImageURL || "./hero.jpg";
+    modalImg.style.display = "block";
+  }
+
   document.getElementById("modal-date").textContent = post.Date ? new Date(post.Date).toDateString() : "";
   document.getElementById("modal-title").textContent = post.Title;
   document.getElementById("modal-body").textContent = post.FullText || post.Summary || "";
