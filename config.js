@@ -1,4 +1,5 @@
   const APP_CONFIG = {
+  title: "APP STILL UNDER DEVELOPMENT",
   businessName: "Jan Gardens Hotel",
   logoUrl: "./icon.png",
   locationTag: "Kayunga-Namagabi opp.Ham garden, Uganda",
