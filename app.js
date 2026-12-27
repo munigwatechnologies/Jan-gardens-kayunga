@@ -21,6 +21,7 @@ document.getElementById("app-qr").src = qrPath + encodeURIComponent(window.locat
 const mapQuery = encodeURIComponent(APP_CONFIG.locationTag || "Kayunga, Uganda");
 const mapPath = ["https://", "https://google.com", "/maps?q=", mapQuery, "&t=&z=14&ie=UTF8&iwloc=&output=embed"].join("");
 document.getElementById("map-frame").src = mapPath;
+document.getElementById("directions-link").href = ["https://", "https://google.com", "/maps/search/?api=1&query=", mapQuery].join("");
 
 // 2. Fetch Live Data from Google Sheets
 async function loadSheetData() {
