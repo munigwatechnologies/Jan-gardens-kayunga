@@ -1,7 +1,7 @@
   const APP_CONFIG = {
   businessName: "Jan Gardens Hotel",
   logoUrl: "./icon.png",
-  locationTag: "Kayunga-Namagabi opp.Ham garden, Uganda TESTING APP STILL UNDER DEVELOPMENT",
+  locationTag: "Kayunga-Namagabi opp.Ham garden, Uganda. app still under development",
   tagline: "Serene Gardens, Swimming pool, Wedding events, Restaurant, Luxury Guest Rooms & Unforgettable Events",
   themeColor: "#1b5e20",
   accentColor: "#f59e0b",
