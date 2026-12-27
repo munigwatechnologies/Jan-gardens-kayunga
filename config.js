@@ -1,7 +1,7 @@
 const APP_CONFIG = {
   businessName: "Jan Gardens Hotel",
   locationTag: "Kayunga-Namagabi opp.Ham garden. Uganda",
-  tagline: "Serene Gardens, Swimming pool, Weeding Venue, Restuarant ,Luxury Guest Rooms & Unforgettable Events",
+  tagline: "Serene Gardens, Luxury Rooms & Unforgettable Events",
   themeColor: "#1b5e20",
   accentColor: "#f59e0b",
   whatsappNumber: "256746612867",
