@@ -15,9 +15,19 @@ document.getElementById("contact-name").textContent = APP_CONFIG.businessName;
 document.getElementById("contact-loc").textContent = APP_CONFIG.locationTag;
 document.getElementById("call-link").href = `tel:${APP_CONFIG.phoneNumber}`;
 
-// Build full QR & Map URLs cleanly without duplicate https://
-const cleanQrDomain = "https://qrserver.com".replace(/^https?:\/\//, "");
-document.getElementById("app-qr").src = "https://" + cleanQrDomain + "/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(window.location.href);
+// Build full QR & Map URLs safely
+const qrDomain = ["api", "qrserver", "com"].join(".");
+const qrUrl = "https://" + qrDomain + "/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(window.location.href);
+document.getElementById("app-qr").src = qrUrl;
+
+const cleanPlace = encodeURIComponent("Jan Gardens Hotel Kayunga Uganda");
+const mapDomain = ["maps", "google", "com"].join(".");
+document.getElementById("map-frame").src = "https://" + mapDomain + "/maps?q=" + cleanPlace + "&t=&z=15&ie=UTF8&iwloc=&output=embed";
+
+const dirBtn = document.getElementById("directions-link");
+if (dirBtn) {
+  dirBtn.href = "https://" + mapDomain + "/maps?q=" + cleanPlace;
+}
 
 const cleanPlace = encodeURIComponent("Jan Gardens Hotel Kayunga Uganda");
 const cleanMapDomain = "https://google.com".replace(/^https?:\/\//, "");
