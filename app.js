@@ -14,14 +14,19 @@ document.getElementById("hero-box").style.backgroundImage = `url('${APP_CONFIG.h
 document.getElementById("contact-name").textContent = APP_CONFIG.businessName;
 document.getElementById("contact-loc").textContent = APP_CONFIG.locationTag;
 document.getElementById("call-link").href = `tel:${APP_CONFIG.phoneNumber}`;
-// Build full QR & Map URLs safely
-const qrPath = ["https://", "https://qrserver.com", "/v1/create-qr-code/", "?size=200x200&data="].join("");
-document.getElementById("app-qr").src = qrPath + encodeURIComponent(window.location.href);
+// Build full QR & Map URLs cleanly
+const qrHost = "https://qrserver.com";
+const qrEndpoint = "/v1/create-qr-code/?size=200x200&data=";
+document.getElementById("app-qr").src = "https://" + qrHost + qrEndpoint + encodeURIComponent(window.location.href);
 
 const mapQuery = encodeURIComponent(APP_CONFIG.locationTag || "Kayunga, Uganda");
-const mapPath = ["https://", "https://google.com", "/maps?q=", mapQuery, "&t=&z=14&ie=UTF8&iwloc=&output=embed"].join("");
-document.getElementById("map-frame").src = mapPath;
-document.getElementById("directions-link").href = ["https://", "https://google.com", "/maps/search/?api=1&query=", mapQuery].join("");
+const mapHost = "https://google.com";
+document.getElementById("map-frame").src = "https://" + mapHost + "/maps?q=" + mapQuery + "&t=&z=14&ie=UTF8&iwloc=&output=embed";
+
+const dirBtn = document.getElementById("directions-link");
+if (dirBtn) {
+  dirBtn.href = "https://" + mapHost + "/maps?q=" + mapQuery;
+}
 
 // 2. Fetch Live Data from Google Sheets
 async function loadSheetData() {
