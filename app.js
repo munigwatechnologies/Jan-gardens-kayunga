@@ -109,7 +109,7 @@ function serviceCard(item) {
 
   return `
     <div class="card">
-      <img src="${img}" alt="${title}" loading="lazy" />
+      ${mediaHtml}
       <div class="card-body">
         <div class="card-top">
           <span class="card-title">${title}</span>
