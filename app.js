@@ -71,6 +71,38 @@ function renderApp() {
   document.getElementById("all-blog").innerHTML = posts.map((p, i) => blogCard(p, i)).join("");
 }
 
+function getVideoEmbed(url, fallbackImg) {
+  if (!url) return "";
+  const cleanUrl = String(url).trim();
+
+  // 1. YouTube (standard, Shorts, or youtu.be)
+  const ytMatch = cleanUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+  if (ytMatch) {
+    const ytHost = ["www", "youtube", "com"].join(".");
+    return `<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; background:#000;">
+      <iframe src="https://${ytHost}/embed/${ytMatch[1]}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen loading="lazy"></iframe>
+    </div>`;
+  }
+
+  // 2. TikTok full video link (/video/1234567890123456789)
+  const ttMatch = cleanUrl.match(/tiktok\.com\/.*\/video\/(\d+)/);
+  if (ttMatch) {
+    const ttHost = ["www", "tiktok", "com"].join(".");
+    return `<div style="position:relative; width:100%; height:440px; overflow:hidden; background:#000;">
+      <iframe src="https://${ttHost}/embed/v2/${ttMatch[1]}" style="width:100%; height:100%; border:0;" allowfullscreen loading="lazy"></iframe>
+    </div>`;
+  }
+
+  // 3. Fallback button for short TikTok links (https://tiktok.com / https://tiktok.com)
+  const thumb = fallbackImg || "./hero.jpg";
+  return `<div style="position:relative;">
+    <img src="${thumb}" alt="Video preview" loading="lazy" />
+    <a href="${cleanUrl}" target="_blank" style="position:absolute; bottom:12px; right:12px; background:#000; color:#fff; padding:8px 14px; border-radius:20px; text-decoration:none; font-weight:700; font-size:0.82rem; box-shadow:0 2px 8px rgba(0,0,0,0.4);">
+      ▶ Watch Video
+    </a>
+  </div>`;
+}
+
 function serviceCard(item) {
   const title = item.Title || item.ROOMS || "Service";
   const img = item.ImageURL && item.ImageURL.startsWith("http") ? item.ImageURL : "./hero.jpg";
