@@ -19,13 +19,14 @@ const qrHost = "https://qrserver.com";
 const qrEndpoint = "/v1/create-qr-code/?size=200x200&data=";
 document.getElementById("app-qr").src = "https://" + qrHost + qrEndpoint + encodeURIComponent(window.location.href);
 
-const mapQuery = encodeURIComponent(APP_CONFIG.locationTag || "Kayunga, Uganda");
+// Search specifically for Jan Gardens Hotel Kayunga so Google Maps pins the exact spot
+const cleanPlace = encodeURIComponent("Jan Gardens Hotel Kayunga Uganda");
 const mapHost = "https://google.com";
-document.getElementById("map-frame").src = "https://" + mapHost + "/maps?q=" + mapQuery + "&t=&z=14&ie=UTF8&iwloc=&output=embed";
+document.getElementById("map-frame").src = "https://" + mapHost + "/maps?q=" + cleanPlace + "&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
 const dirBtn = document.getElementById("directions-link");
 if (dirBtn) {
-  dirBtn.href = "https://" + mapHost + "/maps?q=" + mapQuery;
+  dirBtn.href = "https://" + mapHost + "/maps?q=" + cleanPlace;
 }
 
 // 2. Fetch Live Data from Google Sheets
