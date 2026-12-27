@@ -6,6 +6,7 @@ document.documentElement.style.setProperty("--primary", APP_CONFIG.themeColor);
 document.documentElement.style.setProperty("--accent", APP_CONFIG.accentColor);
 document.title = APP_CONFIG.businessName;
 document.getElementById("nav-title").textContent = APP_CONFIG.businessName;
+if (APP_CONFIG.logoUrl) document.getElementById("nav-logo").src = APP_CONFIG.logoUrl;
 document.getElementById("nav-location").textContent = APP_CONFIG.locationTag;
 document.getElementById("hero-name").textContent = APP_CONFIG.businessName;
 document.getElementById("hero-tagline").textContent = APP_CONFIG.tagline;
