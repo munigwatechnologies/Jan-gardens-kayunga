@@ -10,38 +10,24 @@ if (APP_CONFIG.logoUrl) document.getElementById("nav-logo").src = APP_CONFIG.log
 document.getElementById("nav-location").textContent = APP_CONFIG.locationTag;
 document.getElementById("hero-name").textContent = APP_CONFIG.businessName;
 document.getElementById("hero-tagline").textContent = APP_CONFIG.tagline;
-document.getElementById("hero-box").style.backgroundImage = `url('${APP_CONFIG.heroImage}')`;
+document.getElementById("hero-box").style.backgroundImage = "url('" + APP_CONFIG.heroImage + "')";
 document.getElementById("contact-name").textContent = APP_CONFIG.businessName;
 document.getElementById("contact-loc").textContent = APP_CONFIG.locationTag;
-document.getElementById("call-link").href = `tel:${APP_CONFIG.phoneNumber}`;
+document.getElementById("call-link").href = "tel:" + APP_CONFIG.phoneNumber;
 
-// Build full QR & Map URLs safely
-const qrDomain = ["api", "qrserver", "com"].join(".");
-const qrUrl = "https://" + qrDomain + "/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(window.location.href);
-document.getElementById("app-qr").src = qrUrl;
-
-const cleanPlace = encodeURIComponent("Jan Gardens Hotel Kayunga Uganda");
-const mapDomain = ["maps", "google", "com"].join(".");
-document.getElementById("map-frame").src = "https://" + mapDomain + "/maps?q=" + cleanPlace + "&t=&z=15&ie=UTF8&iwloc=&output=embed";
-
-const dirBtn = document.getElementById("directions-link");
-if (dirBtn) {
-  dirBtn.href = "https://" + mapDomain + "/maps?q=" + cleanPlace;
+// Build QR Code & Google Map URLs safely
+const qrHost = ["api", "qrserver", "com"].join(".");
+const qrEl = document.getElementById("app-qr");
+if (qrEl) {
+  qrEl.src = "https://" + qrHost + "/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(window.location.href);
 }
 
 const cleanPlace = encodeURIComponent("Jan Gardens Hotel Kayunga Uganda");
-const cleanMapDomain = "https://google.com".replace(/^https?:\/\//, "");
-document.getElementById("map-frame").src = "https://" + cleanMapDomain + "/maps?q=" + cleanPlace + "&t=&z=15&ie=UTF8&iwloc=&output=embed";
-
-const dirBtn = document.getElementById("directions-link");
-if (dirBtn) {
-  dirBtn.href = "https://" + cleanMapDomain + "/maps?q=" + cleanPlace;
+const mapHost = ["maps", "google", "com"].join(".");
+const mapEl = document.getElementById("map-frame");
+if (mapEl) {
+  mapEl.src = "https://" + mapHost + "/maps?q=" + cleanPlace + "&t=&z=15&ie=UTF8&iwloc=&output=embed";
 }
-
-// Search specifically for Jan Gardens Hotel Kayunga so Google Maps pins the exact spot
-const cleanPlace = encodeURIComponent("Jan Gardens Hotel Kayunga Uganda");
-const mapHost = "https://google.com";
-document.getElementById("map-frame").src = "https://" + mapHost + "/maps?q=" + cleanPlace + "&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
 const dirBtn = document.getElementById("directions-link");
 if (dirBtn) {
@@ -50,7 +36,6 @@ if (dirBtn) {
 
 // 2. Fetch Live Data from Google Sheets
 async function loadSheetData() {
-  // Load instant cached version first if offline/slow
   const cached = localStorage.getItem("cached_sheet_data");
   if (cached) {
     appData = JSON.parse(cached);
@@ -70,20 +55,17 @@ async function loadSheetData() {
 
 // 3. Render Sections
 function renderApp() {
-  // Promo Banner
   if (appData.settings && appData.settings.PromoBanner) {
     const banner = document.getElementById("promo-banner");
     banner.textContent = "✨ " + appData.settings.PromoBanner;
     banner.style.display = "block";
   }
 
-  // Services
   const services = appData.services || [];
   document.getElementById("home-featured").innerHTML = services.slice(0, 2).map(serviceCard).join("");
   buildCategoryPills(services);
   renderFilteredServices("All");
 
-  // Blog
   const posts = appData.blog || [];
   document.getElementById("home-blog").innerHTML = posts.slice(0, 2).map((p, i) => blogCard(p, i)).join("");
   document.getElementById("all-blog").innerHTML = posts.map((p, i) => blogCard(p, i)).join("");
@@ -91,9 +73,7 @@ function renderApp() {
 
 function serviceCard(item) {
   const title = item.Title || item.ROOMS || "Service";
-  const img = item.ImageURL && item.ImageURL.startsWith("http")
-    ? item.ImageURL
-    : "https://unsplash.com";
+  const img = item.ImageURL && item.ImageURL.startsWith("http") ? item.ImageURL : "./hero.jpg";
 
   return `
     <div class="card">
@@ -115,9 +95,7 @@ function serviceCard(item) {
 
 function blogCard(post, index) {
   const dateStr = post.Date ? new Date(post.Date).toDateString() : "";
-  const img = post.ImageURL && post.ImageURL.startsWith("http")
-    ? post.ImageURL
-    : "https://unsplash.com";
+  const img = post.ImageURL && post.ImageURL.startsWith("http") ? post.ImageURL : "./event1.jpg";
   const preview = post.Summary || (post.FullText ? post.FullText.slice(0, 110) + "..." : "");
 
   return `
@@ -153,7 +131,7 @@ function renderFilteredServices(cat) {
   document.getElementById("all-services").innerHTML = list.map(serviceCard).join("");
 }
 
-// 4. WhatsApp Booking Helpers
+// 4. WhatsApp & Share Helpers
 function openWhatsApp(messageText) {
   const cleanNumber = String(APP_CONFIG.whatsappNumber).replace(/\D/g, "");
   const encodedMsg = encodeURIComponent(messageText);
@@ -190,7 +168,7 @@ function shareApp() {
 // 5. Navigation & Modal
 function switchTab(viewName, btn) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.getElementById(`view-${viewName}`).classList.add("active");
+  document.getElementById("view-" + viewName).classList.add("active");
   document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
   btn.classList.add("active");
   window.scrollTo(0, 0);
@@ -199,7 +177,7 @@ function switchTab(viewName, btn) {
 function openArticle(index) {
   const post = appData.blog[index];
   if (!post) return;
-  document.getElementById("modal-img").src = post.ImageURL || "";
+  document.getElementById("modal-img").src = post.ImageURL || "./event1.jpg";
   document.getElementById("modal-date").textContent = post.Date ? new Date(post.Date).toDateString() : "";
   document.getElementById("modal-title").textContent = post.Title;
   document.getElementById("modal-body").textContent = post.FullText || post.Summary || "";
@@ -214,16 +192,20 @@ function closeModal(e) {
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredPrompt = e;
-  document.getElementById("install-btn").style.display = "block";
+  const instBtn = document.getElementById("install-btn");
+  if (instBtn) instBtn.style.display = "block";
 });
 
-document.getElementById("install-btn").addEventListener("click", async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  document.getElementById("install-btn").style.display = "none";
-});
+const installBtnEl = document.getElementById("install-btn");
+if (installBtnEl) {
+  installBtnEl.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtnEl.style.display = "none";
+  });
+}
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
