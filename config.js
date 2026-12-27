@@ -7,6 +7,6 @@ const APP_CONFIG = {
   whatsappNumber: "256746612867",
   phoneNumber: "+256779140117",
   heroImage: "./Garden.jpg",
-  mapEmbedUrl: "https://google.com",
+  mapEmbedUrl: "https://maps.app.goo.gl/wBAcaHPS6eUxBY9",
   API_URL: "https://script.google.com/macros/s/AKfycbwmJVir69a5YFnu2s7oZ5RL_BpIrktHpudx1lXeT9WpCuPLC65OVPFytVlAWxUUBPERPw/exec"
 };
