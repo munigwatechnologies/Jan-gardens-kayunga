@@ -65,6 +65,10 @@ function renderApp() {
   document.getElementById("home-featured").innerHTML = services.slice(0, 2).map(serviceCard).join("");
   buildCategoryPills(services);
   renderFilteredServices("All");
+  
+  const menuItems = appData.menu || [];
+  buildMenuPills(menuItems);
+  renderFilteredMenu("All");
 
   const posts = appData.blog || [];
   document.getElementById("home-blog").innerHTML = posts.slice(0, 2).map((p, i) => blogCard(p, i)).join("");
@@ -162,6 +166,50 @@ function renderFilteredServices(cat) {
     ? appData.services
     : appData.services.filter(s => s.Category === cat);
   document.getElementById("all-services").innerHTML = list.map(serviceCard).join("");
+}
+
+function menuCard(item) {
+  const dish = item["Dish / Drink"] || "Dish";
+  const price = item["Price (UGX)"] || "";
+  const cuisine = item["Cuisine / Origin"] ? " • " + item["Cuisine / Origin"] : "";
+  const notes = item["Dietary / Notes"] ? `<span class="price-tag" style="background:#fef3c7; color:#92400e;">${item["Dietary / Notes"]}</span>` : "";
+
+  return `
+    <div class="card">
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">${dish}</span>
+          <span class="price-tag">${price}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="badge">${item.Category || ""}${cuisine}</span>
+          ${notes}
+        </div>
+        <p class="card-desc">${item.Description || ""}</p>
+        <button class="btn-primary" onclick="bookItem('${dish.replace(/'/g, "\\'")}', '${price}')">
+          Order on WhatsApp
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function buildMenuPills(items) {
+  const cats = ["All", ...new Set(items.map(m => m.Category).filter(Boolean))];
+  document.getElementById("menu-pills").innerHTML = cats.map((c, idx) =>
+    `<button class="pill ${idx === 0 ? "active" : ""}" onclick="selectMenuCat('${c}', this)">${c}</button>`
+  ).join("");
+}
+
+function selectMenuCat(cat, btn) {
+  document.querySelectorAll("#menu-pills .pill").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  renderFilteredMenu(cat);
+}
+
+function renderFilteredMenu(cat) {
+  const list = cat === "All" ? (appData.menu || []) : (appData.menu || []).filter(m => m.Category === cat);
+  document.getElementById("all-menu").innerHTML = list.map(menuCard).join("");
 }
 
 // 4. WhatsApp & Share Helpers
