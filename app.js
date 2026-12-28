@@ -22,7 +22,7 @@ if (qrEl) {
   qrEl.src = "https://" + qrHost + "/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(window.location.href);
 }
 
-const cleanPlace = encodeURIComponent("Jan Gardens Hotel Kayunga Uganda");
+const cleanPlace = encodeURIComponent("farouk Gardens Hotel Kayunga Uganda");
 const mapHost = ["maps", "google", "com"].join(".");
 const mapEl = document.getElementById("map-frame");
 if (mapEl) {
