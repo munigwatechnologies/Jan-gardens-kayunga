@@ -1,5 +1,5 @@
-const CACHE_NAME = "hotel-pwa-v42";
-const ASSETS = ["./", "./index.html", "./style.css", "./config.js", "./app.js", "./manifest.json"];
+const CACHE_NAME = "hotel-pwa-v43";
+const ASSETS = ["./", "./index.html", "./style.css", "./config.js", "./app.js", "./manifest.json", "./icon.png"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
