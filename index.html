@@ -68,6 +68,13 @@
       <div id="all-services" class="card-grid"></div>
     </section>
 
+       <!-- VIEW 2B: RESTAURANT MENU -->
+    <section id="view-menu" class="view">
+      <h2 class="page-title">Food & Drinks Menu</h2>
+      <div id="menu-pills" class="pills"></div>
+      <div id="all-menu" class="card-grid"></div>
+    </section>
+ 
     <!-- VIEW 3: BLOG & EVENTS -->
     <section id="view-blog" class="view">
       <h2 class="page-title">News, Blog & Events</h2>
@@ -112,9 +119,10 @@
   </div>
 
   <!-- Bottom Mobile App Navigation -->
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" style="grid-template-columns: repeat(5, 1fr);">
     <button class="nav-item active" onclick="switchTab('home', this)"><span>🏠</span>Home</button>
-    <button class="nav-item" onclick="switchTab('services', this)"><span>🛏️</span>Explore</button>
+    <button class="nav-item" onclick="switchTab('services', this)"><span>🛏️</span>Rooms</button>
+    <button class="nav-item" onclick="switchTab('menu', this)"><span>🍽️</span>Menu</button>
     <button class="nav-item" onclick="switchTab('blog', this)"><span>📰</span>Updates</button>
     <button class="nav-item" onclick="switchTab('contact', this)"><span>📍</span>Contact</button>
   </nav>
