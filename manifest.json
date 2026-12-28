@@ -1,5 +1,5 @@
 {
-  "name": "Farouk Gardens Hotel",
+  "name": "Farouk Gardens",
   "short_name": "Farouk Gardens",
   "start_url": "./index.html",
   "display": "standalone",
@@ -7,7 +7,7 @@
   "theme_color": "#1b5e20",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "./icon.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
