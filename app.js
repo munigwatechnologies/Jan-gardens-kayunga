@@ -109,7 +109,7 @@ function getVideoEmbed(url, fallbackImg) {
 
 function serviceCard(item) {
   const title = item.Title || item.ROOMS || "Service";
-  const img = item.ImageURL && item.ImageURL.startsWith("http") ? item.ImageURL : "./hero.jpg";
+  const img = item.ImageURL && item.ImageURL.startsWith("http") ? item.ImageURL : "./exe1.jpg";
   const mediaHtml = item.VideoURL ? getVideoEmbed(item.VideoURL, img) : `<img src="${img}" alt="${title}" loading="lazy" />`;
 
   return `
