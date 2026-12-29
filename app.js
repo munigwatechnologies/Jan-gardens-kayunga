@@ -36,12 +36,6 @@ if (dirBtn) {
 
 // 2. Fetch Live Data from Google Sheets
 async function loadSheetData() {
-  const cached = localStorage.getItem("cached_sheet_data");
-  if (cached) {
-    appData = JSON.parse(cached);
-    renderApp();
-  }
-
   try {
     const res = await fetch(APP_CONFIG.API_URL);
     const freshData = await res.json();
@@ -50,6 +44,11 @@ async function loadSheetData() {
     renderApp();
   } catch (err) {
     console.warn("Using offline cache:", err);
+    const cached = localStorage.getItem("cached_sheet_data");
+    if (cached) {
+      appData = JSON.parse(cached);
+      renderApp();
+    }
   }
 }
 
