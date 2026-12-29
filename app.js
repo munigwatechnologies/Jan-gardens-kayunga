@@ -258,6 +258,7 @@ function switchTab(viewName, btn) {
 function openArticle(index) {
   const post = appData.blog[index];
   if (!post) return;
+  const cleanImg = post.ImageURL && post.ImageURL.trim() ? post.ImageURL.trim() : "./event1.jpg";
   const modalImg = document.getElementById("modal-img");
   let modalVid = document.getElementById("modal-vid");
   if (!modalVid) {
@@ -267,11 +268,11 @@ function openArticle(index) {
   }
 
   if (post.VideoURL) {
-    modalVid.innerHTML = getVideoEmbed(post.VideoURL, post.ImageURL);
+    modalVid.innerHTML = getVideoEmbed(post.VideoURL, cleanImg);
     modalImg.style.display = "none";
   } else {
     modalVid.innerHTML = "";
-    modalImg.src = post.ImageURL || "./hero.jpg";
+    modalImg.src = cleanImg;
     modalImg.style.display = "block";
   }
 
