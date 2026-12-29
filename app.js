@@ -131,7 +131,7 @@ function serviceCard(item) {
 
 function blogCard(post, index) {
   const dateStr = post.Date ? new Date(post.Date).toDateString() : "";
-  const img = post.ImageURL && post.ImageURL.trim() ? post.ImageURL.trim() : "./event1.jpg";
+  const img = post.ImageURL && post.ImageURL.trim() ? post.ImageURL.trim() : "./amar.jpg";
   const preview = post.Summary || (post.FullText ? post.FullText.slice(0, 110) + "..." : "");
 
   return `
