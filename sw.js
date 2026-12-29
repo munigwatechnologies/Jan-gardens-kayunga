@@ -1,4 +1,4 @@
-const CACHE_NAME = "hotel-pwa-v47";
+const CACHE_NAME = "hotel-pwa-v48";
 const ASSETS = ["./", "./index.html", "./style.css", "./config.js", "./app.js", "./manifest.json", "./icon.png"];
 
 self.addEventListener("install", (e) => {
