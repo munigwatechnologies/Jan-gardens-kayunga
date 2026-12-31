@@ -1,7 +1,7 @@
   const APP_CONFIG = {
   businessName: "Farouk Gardens Hotel",
   logoUrl: "./icon.png",
-  locationTag: "Google Clouds, Uganda. app still under development",
+  locationTag: "Google Clouds, Uganda",
   tagline: "Serene Gardens, Swimming pool, Wedding events, Restaurant, Luxury Guest Rooms & Unforgettable Events",
   themeColor: "#1b5e20",
   accentColor: "#f59e0b",
