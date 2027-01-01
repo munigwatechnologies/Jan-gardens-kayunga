@@ -364,8 +364,8 @@ const unitPrice = parsePriceNumber(item["Price (UGX)"]);
 
 const subTotal = unitPrice * qty;
 return '' +
-'' + item["Dish / Drink"] + 'UGX ' + unitPrice.toLocaleString() + ' × ' + qty + '' +
-'' +'UGX ' + subTotal.toLocaleString() + '' +
+'' + item["Dish / Drink"] + ' UGX ' + unitPrice.toLocaleString() 
++ ' × ' + qty  '+ '= UGX ' + subTotal.toLocaleString() + '' +
 '−' +
 '+' +
 '' +
