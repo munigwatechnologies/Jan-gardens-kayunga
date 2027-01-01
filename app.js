@@ -168,145 +168,72 @@ function renderFilteredServices(cat) {
   document.getElementById("all-services").innerHTML = list.map(serviceCard).join("");
 }
 
-function menuCard(item) {
-  const dish = item["Dish / Drink"] || "Dish";
-  const price = item["Price (UGX)"] || "";
-  const cuisine = item["Cuisine / Origin"] ? " • " + item["Cuisine / Origin"] : "";
-  const notes = item["Dietary / Notes"] ? `<span class="price-tag" style="background:#fef3c7; color:#92400e;">${item["Dietary / Notes"]}</span>` : "";
+// =========================================================
+// UPGRADED MENU SECTION WITH MULTI-ITEM CART & AUTO-BILLING
+// =========================================================
 
-  return `
-    <div class="card">
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-title">${dish}</span>
-          <span class="price-tag">${price}</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span class="badge">${item.Category || ""}${cuisine}</span>
-          ${notes}
-        </div>
-        <p class="card-desc">${item.Description || ""}</p>
-        <button class="btn-primary" onclick="bookItem('${dish.replace(/'/g, "\\'")}', '${price}')">
-          Order on WhatsApp
-        </button>
-      </div>
-    </div>
-  `;
+function parsePriceNumber(rawPrice) {
+  const digits = String(rawPrice || "0").replace(/[^0-9.]/g, "");
+  return parseFloat(digits) || 0;
+}
+
+function menuCard(item, index) {
+  const dish = item["Dish / Drink"] || "Dish";
+  const rawPrice = item["Price (UGX)"] || "";
+  const numPrice = parsePriceNumber(rawPrice);
+  const displayPrice = numPrice > 0 ? "UGX " + numPrice.toLocaleString() : rawPrice;
+  const cuisine = item["Cuisine / Origin"] ? " • " + item["Cuisine / Origin"] : "";
+  const notes = item["Dietary / Notes"] ? '<span class="price-tag" style="background:#fef3c7; color:#92400e;">' + item["Dietary / Notes"] + '</span>' : "";
+  const qty = menuCart[index] || 0;
+  const cardBorder = qty > 0 ? "border: 2px solid var(--primary); background: #f9fdf9;" : "";
+
+  const actionHtml = qty === 0
+    ? '<button class="btn-primary" onclick="updateMenuCart(' + index + ', 1)">+ Add to Cart</button>'
+    : '<div style="display:flex; align-items:center; justify-content:space-between; background:#e8f5e9; padding:6px 12px; border-radius:8px; border:1px solid var(--primary);">' +
+        '<button onclick="updateMenuCart(' + index + ', -1)" style="width:32px; height:32px; border:none; border-radius:6px; background:var(--primary); color:#fff; font-weight:bold; font-size:18px; cursor:pointer;">−</button>' +
+        '<strong style="color:var(--primary); font-size:15px;">' + qty + ' in Cart</strong>' +
+        '<button onclick="updateMenuCart(' + index + ', 1)" style="width:32px; height:32px; border:none; border-radius:6px; background:var(--primary); color:#fff; font-weight:bold; font-size:18px; cursor:pointer;">+</button>' +
+      '</div>';
+
+  return '<div class="card" style="' + cardBorder + '">' +
+    '<div class="card-body">' +
+      '<div class="card-top">' +
+        '<span class="card-title">' + dish + '</span>' +
+        '<span class="price-tag">' + displayPrice + '</span>' +
+      '</div>' +
+      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
+        '<span class="badge">' + (item.Category || "") + cuisine + '</span>' +
+        notes +
+      '</div>' +
+      '<p class="card-desc">' + (item.Description || "") + '</p>' +
+      actionHtml +
+    '</div>' +
+  '</div>';
 }
 
 function buildMenuPills(items) {
   const cats = ["All", ...new Set(items.map(m => m.Category).filter(Boolean))];
-  document.getElementById("menu-pills").innerHTML = cats.map((c, idx) =>
-    `<button class="pill ${idx === 0 ? "active" : ""}" onclick="selectMenuCat('${c}', this)">${c}</button>`
+  document.getElementById("menu-pills").innerHTML = cats.map(c =>
+    '<button class="pill ' + (c === currentMenuCat ? "active" : "") + '" onclick="selectMenuCat(\'' + c + '\', this)">' + c + '</button>'
   ).join("");
 }
 
 function selectMenuCat(cat, btn) {
-  document.querySelectorAll("#menu-pills .pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  renderFilteredMenu(cat);
-}
-
-function renderFilteredMenu(cat) {
-  const list = cat === "All" ? (appData.menu || []) : (appData.menu || []).filter(m => m.Category === cat);
-  document.getElementById("all-menu").innerHTML = list.map(menuCard).join("");
-}
-
-// 4. WhatsApp & Share Helpers
-function openWhatsApp(messageText) {
-  const cleanNumber = String(APP_CONFIG.whatsappNumber).replace(/\D/g, "");
-  const encodedMsg = encodeURIComponent(messageText);
-  const waUrl = ["https://", "wa.me/", cleanNumber, "?text=", encodedMsg].join("");
-  window.location.href = waUrl;
-}
-
-function bookGeneral() {
-  openWhatsApp("Hello " + APP_CONFIG.businessName + ", I would like to make an inquiry/booking.");
-}
-
-function bookItem(title, price) {
-  openWhatsApp("Hello " + APP_CONFIG.businessName + ", I am interested in booking: *" + title + "* (" + price + "). Is it available?");
-}
-
-function shareApp() {
-  const shareTitle = APP_CONFIG.businessName;
-  const shareText = "Check out " + APP_CONFIG.businessName + " (" + APP_CONFIG.locationTag + ") - rooms, gardens, updates & quick booking:";
-  const shareUrl = window.location.href;
-
-  if (navigator.share) {
-    navigator.share({
-      title: shareTitle,
-      text: shareText,
-      url: shareUrl
-    }).catch(() => {});
-  } else {
-    const fullMsg = encodeURIComponent(shareText + " " + shareUrl);
-    const waShare = ["https://", "wa.me/", "?text=", fullMsg].join("");
-    window.location.href = waShare;
-  }
-}
-
-// 5. Navigation & Modal
-function switchTab(viewName, btn) {
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.getElementById("view-" + viewName).classList.add("active");
-  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-  btn.classList.add("active");
-  window.scrollTo(0, 0);
-}
-
-function openArticle(index) {
-  const post = appData.blog[index];
-  if (!post) return;
-  const cleanImg = post.ImageURL && post.ImageURL.trim() ? post.ImageURL.trim() : "./event1.jpg";
-  const modalImg = document.getElementById("modal-img");
-  let modalVid = document.getElementById("modal-vid");
-  if (!modalVid) {
-    modalVid = document.createElement("div");
-    modalVid.id = "modal-vid";
-    modalImg.parentNode.insertBefore(modalVid, modalImg);
-  }
-
-  if (post.VideoURL) {
-    modalVid.innerHTML = getVideoEmbed(post.VideoURL, cleanImg);
-    modalImg.style.display = "none";
-  } else {
-    modalVid.innerHTML = "";
-    modalImg.src = cleanImg;
-    modalImg.style.display = "block";
-  }
-
-  document.getElementById("modal-date").textContent = post.Date ? new Date(post.Date).toDateString() : "";
-  document.getElementById("modal-title").textContent = post.Title;
-  document.getElementById("modal-body").textContent = post.FullText || post.Summary || "";
-  document.getElementById("article-modal").style.display = "block";
-}
-
-function closeModal(e) {
-  if (e.target.id === "article-modal") e.target.style.display = "none";
-}
-
-// 6. PWA Install Prompt & Service Worker
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  const instBtn = document.getElementById("install-btn");
-  if (instBtn) instBtn.style.display = "block";
+  currentMenuCat = cat;
+document.getElementById("install-btn");
+if (instBtn) instBtn.style.display = "block";
 });
-
 const installBtnEl = document.getElementById("install-btn");
 if (installBtnEl) {
-  installBtnEl.addEventListener("click", async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    installBtnEl.style.display = "none";
-  });
+installBtnEl.addEventListener("click", async () => {
+if (!deferredPrompt) return;
+deferredPrompt.prompt();
+await deferredPrompt.userChoice;
+deferredPrompt = null;
+installBtnEl.style.display = "none";
+});
 }
-
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js");
+navigator.serviceWorker.register("sw.js");
 }
-
-loadSheetData(); 
+loadSheetData();
