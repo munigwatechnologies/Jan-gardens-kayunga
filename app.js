@@ -213,6 +213,7 @@ renderFilteredMenu(cat);
 }
 function renderFilteredMenu(cat) {
 const allMenu = appData.menu || [];
+
 const html = allMenu
 .map(function(item, idx) { return { item: item, idx: idx }; })
 .filter(function(entry) { return cat === "All" || entry.item.Category === cat; })
