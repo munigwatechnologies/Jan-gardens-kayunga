@@ -206,6 +206,7 @@ function menuCard(item, index) {
 
 function buildMenuPills(items) {
   const cats = ["All", ...new Set(items.map(m => m.Category).filter(Boolean))];
+
   document.getElementById("menu-pills").innerHTML = cats.map(c =>
     '<button class="pill ' + (c === currentMenuCat ? "active" : "") + '" onclick="selectMenuCat(\'' + c + '\', this)">' + c + '</button>'
   ).join("");
