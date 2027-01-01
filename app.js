@@ -1,11 +1,4 @@
 
-
-
-
-
- 
- 
-
 let appData = { services: [], blog: [], settings: {}, menu: [] };
 let deferredPrompt = null;
 let menuCart = {};
