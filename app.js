@@ -61,73 +61,55 @@ function renderApp() {
     banner.style.display = "block";
   }
 
-  const services = appData.services || [];
-  document.getElementById("home-featured").innerHTML = services.slice(0, 2).map(serviceCard).join("");
+  const services = appData.services || []; document.getElementById("home-featured").innerHTML = services.slice(0, 2).map(serviceCard).join("");
   buildCategoryPills(services);
   renderFilteredServices("All");
   
   const menuItems = appData.menu || [];
-  buildMenuPills(menuItems);
-  renderFilteredMenu("All");
+  buildMenuPills(menuItems); renderFilteredMenu(currentMenueCat);
 
-  const posts = appData.blog || [];
-  document.getElementById("home-blog").innerHTML = posts.slice(0, 2).map((p, i) => blogCard(p, i)).join("");
-  document.getElementById("all-blog").innerHTML = posts.map((p, i) => blogCard(p, i)).join("");
-}
+  const posts = appData.blog || []; document.getElementById("home-blog").innerHTML = posts.slice(0, 2).map((p, i) => blogCard(p, i)).join("");
+} 
 
 function getVideoEmbed(url, fallbackImg) {
   if (!url) return "";
-  const cleanUrl = String(url).trim();
+  const cleanUrl = String(url).
 
-  // 1. YouTube (standard, Shorts, or youtu.be)
-  const ytMatch = cleanUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+const ytMatch = cleanUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
   if (ytMatch) {
     const ytHost = ["www", "youtube", "com"].join(".");
-    return `<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; background:#000;">
-      <iframe src="https://${ytHost}/embed/${ytMatch[1]}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen loading="lazy"></iframe>
-    </div>`;
+    return '<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; background:#000;"><iframe src="https://' + ytHost + '/embed/' + ytMatch[1] + '" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen loading="lazy"></iframe></div>';
   }
 
-  // 2. TikTok full video link (/video/1234567890123456789)
-  const ttMatch = cleanUrl.match(/tiktok\.com\/.*\/video\/(\d+)/);
+const ttMatch = cleanUrl.match(/tiktok\.com\/.*\/video\/(\d+)/);
   if (ttMatch) {
     const ttHost = ["www", "tiktok", "com"].join(".");
-    return `<div style="position:relative; width:100%; height:440px; overflow:hidden; background:#000;">
-      <iframe src="https://${ttHost}/embed/v2/${ttMatch[1]}" style="width:100%; height:100%; border:0;" allowfullscreen loading="lazy"></iframe>
-    </div>`;
+    return '<div style="position:relative; width:100%; height:440px; overflow:hidden; background:#000;"><iframe src="https://' + ttHost + '/embed/v2/' + ttMatch[1] + '" style="width:100%; height:100%; border:0;" allowfullscreen loading="lazy"></iframe></div>';
   }
 
-  // 3. Fallback button for short TikTok links (https://tiktok.com / https://tiktok.com)
-  const thumb = fallbackImg || "./hero.jpg";
-  return `<div style="position:relative;">
-    <img src="${thumb}" alt="Video preview" loading="lazy" />
-    <a href="${cleanUrl}" target="_blank" style="position:absolute; bottom:12px; right:12px; background:#000; color:#fff; padding:8px 14px; border-radius:20px; text-decoration:none; font-weight:700; font-size:0.82rem; box-shadow:0 2px 8px rgba(0,0,0,0.4);">
-      ▶ Watch Video
-    </a>
-  </div>`;
+const thumb = fallbackImg || "./hero.jpg";
+  return '<div style="position:relative;"><img src="' + thumb + '" alt="Video preview" loading="lazy" /><a href="' + cleanUrl + '" target="_blank" style="position:absolute; bottom:12px; right:12px; background:#000; color:#fff; padding:8px 14px; border-radius:20px; text-decoration:none; font-weight:700; font-size:0.82rem; box-shadow:0 2px 8px rgba(0,0,0,0.4);">▶ Watch Video</a></div>';
 }
 
 function serviceCard(item) {
   const title = item.Title || item.ROOMS || "Service";
   const img = item.ImageURL ? item.ImageURL.trim() : "./exe1.jpg";
-  const mediaHtml = item.VideoURL ? getVideoEmbed(item.VideoURL, img) : `<img src="${img}" alt="${title}" loading="lazy" />`;
+  const mediaHtml = item.VideoURL ? getVideoEmbed(item.VideoURL, img) : '<img src="' + img + '" alt="' + title + '" loading="lazy" />';
+  const safeTitle = title.replace(/'/g, "\\'");
+  const safePrice = item.Price || "";
 
-  return `
-    <div class="card">
-      ${mediaHtml}
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-title">${title}</span>
-          <span class="price-tag">${item.Price || ""}</span>
-        </div>
-        <span class="badge">${item.Category || ""}</span>
-        <p class="card-desc">${item.Description || ""}</p>
-        <button class="btn-primary" onclick="bookItem('${title.replace(/'/g, "\\'")}', '${item.Price || ""}')">
-          Book / Inquire on WhatsApp
-        </button>
-      </div>
-    </div>
-  `;
+return '<div class="card">' +
+    mediaHtml +
+    '<div class="card-body">' +
+      '<div class="card-top">' +
+        '<span class="card-title">' + title + '</span>' +
+        '<span class="price-tag">' + safePrice + '</span>' +
+      '</div>' +
+      '<span class="badge">' + (item.Category || "") + '</span>' +
+      '<p class="card-desc">' + (item.Description || "") + '</p>' +
+      '<button class="btn-primary" onclick="bookItem(\'' + safeTitle + '\', \'' + safePrice + '\')">Book / Inquire on WhatsApp</button>' +
+    '</div>' +
+  '</div>';
 }
 
 function blogCard(post, index) {
@@ -135,28 +117,25 @@ function blogCard(post, index) {
   const img = post.ImageURL && post.ImageURL.trim() ? post.ImageURL.trim() : "./amar.jpg";
   const preview = post.Summary || (post.FullText ? post.FullText.slice(0, 110) + "..." : "");
 
-  return `
-    <div class="card" onclick="openArticle(${index})" style="cursor:pointer;">
-      <img src="${img}" alt="${post.Title}" loading="lazy" />
-      <div class="card-body">
-        <span class="badge">${dateStr}</span>
-        <div class="card-title" style="margin-bottom:6px;">${post.Title}</div>
-        <p class="card-desc">${preview}</p>
-        <strong style="color:var(--primary); font-size:0.85rem;">Read More →</strong>
-      </div>
-    </div>
-  `;
+  return '<div class="card" onclick="openArticle(' + index + ')" style="cursor:pointer;">' +
+    '<img src="' + img + '" alt="' + post.Title + '" loading="lazy" />' +
+    '<div class="card-body">' +
+      '<span class="badge">' + dateStr + '</span>' +
+      '<div class="card-title" style="margin-bottom:6px;">' + post.Title + '</div>' +
+      '<p class="card-desc">' + preview + '</p>' +
+      '<strong style="color:var(--primary); font-size:0.85rem;">Read More →</strong>' +
+    '</div>' +
+  '</div>';
 }
 
 function buildCategoryPills(services) {
   const cats = ["All", ...new Set(services.map(s => s.Category).filter(Boolean))];
   document.getElementById("category-pills").innerHTML = cats.map((c, idx) =>
-    `<button class="pill ${idx === 0 ? "active" : ""}" onclick="selectCat('${c}', this)">${c}</button>`
+    '<button class="pill ' + (idx === 0 ? "active" : "") + '" onclick="selectCat(\'' + c + '\', this)">' + c + '</button>'
   ).join("");
 }
 
-function selectCat(cat, btn) {
-  document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+function selectCat(cat, btn) { document.querySelectorAll("#category-pills .pill").forEach(p => p.classList.remove("active"));
   btn.classList.add("active");
   renderFilteredServices(cat);
 }
@@ -164,13 +143,13 @@ function selectCat(cat, btn) {
 function renderFilteredServices(cat) {
   const list = cat === "All"
     ? appData.services
-    : appData.services.filter(s => s.Category === cat);
-  document.getElementById("all-services").innerHTML = list.map(serviceCard).join("");
+    : appData.services.filter(s => s.Category === cat); document.getElementById("all-services").innerHTML = list.map(serviceCard).join("");
 }
 
 // =========================================================
 // UPGRADED MENU SECTION WITH MULTI-ITEM CART & AUTO-BILLING
 // =========================================================
+
 
 function parsePriceNumber(rawPrice) {
   const digits = String(rawPrice || "0").replace(/[^0-9.]/g, "");
@@ -187,7 +166,7 @@ function menuCard(item, index) {
   const qty = menuCart[index] || 0;
   const cardBorder = qty > 0 ? "border: 2px solid var(--primary); background: #f9fdf9;" : "";
 
-  const actionHtml = qty === 0
+const actionHtml = qty === 0
     ? '<button class="btn-primary" onclick="updateMenuCart(' + index + ', 1)">+ Add to Cart</button>'
     : '<div style="display:flex; align-items:center; justify-content:space-between; background:#e8f5e9; padding:6px 12px; border-radius:8px; border:1px solid var(--primary);">' +
         '<button onclick="updateMenuCart(' + index + ', -1)" style="width:32px; height:32px; border:none; border-radius:6px; background:var(--primary); color:#fff; font-weight:bold; font-size:18px; cursor:pointer;">−</button>' +
@@ -195,7 +174,7 @@ function menuCard(item, index) {
         '<button onclick="updateMenuCart(' + index + ', 1)" style="width:32px; height:32px; border:none; border-radius:6px; background:var(--primary); color:#fff; font-weight:bold; font-size:18px; cursor:pointer;">+</button>' +
       '</div>';
 
-  return '<div class="card" style="' + cardBorder + '">' +
+return '<div class="card" style="' + cardBorder + '">' +
     '<div class="card-body">' +
       '<div class="card-top">' +
         '<span class="card-title">' + dish + '</span>' +
@@ -220,20 +199,3 @@ function buildMenuPills(items) {
 
 function selectMenuCat(cat, btn) {
   currentMenuCat = cat;
-document.getElementById("install-btn");
-if (instBtn) instBtn.style.display = "block";
-});
-const installBtnEl = document.getElementById("install-btn");
-if (installBtnEl) {
-installBtnEl.addEventListener("click", async () => {
-if (!deferredPrompt) return;
-deferredPrompt.prompt();
-await deferredPrompt.userChoice;
-deferredPrompt = null;
-installBtnEl.style.display = "none";
-});
-}
-if ("serviceWorker" in navigator) {
-navigator.serviceWorker.register("sw.js");
-}
-loadSheetData();
