@@ -339,12 +339,14 @@ const modal = document.getElementById("fg-bill-modal");
 if (modal) modal.style.display = "none";
 }
 function renderCartDrawerItems() {
+
 const listEl = document.getElementById("fg-bill-items");
 listEl.innerHTML = Object.entries(menuCart).map(function(entry) {
 const idx = entry[0];
 const qty = entry[1];
 const item = appData.menu[idx];
 const unitPrice = parsePriceNumber(item["Price (UGX)"]);
+
 const subTotal = unitPrice * qty;
 return '' +
 '' + item["Dish / Drink"] + '
@@ -357,6 +359,7 @@ UGX ' + unitPrice.toLocaleString() + ' × ' + qty + '' +
 '';
 }).join("");
 }
+
 function submitCartOrder() {
 const note = document.getElementById("fg-order-note").value.trim();
 let lines = ["" + APP_CONFIG.businessName.toUpperCase() + " - FOOD & DRINKS ORDER", "-----------------------------------------"];
@@ -364,13 +367,16 @@ let grandTotal = 0;
 for (const [idx, qty] of Object.entries(menuCart)) {
 const item = appData.menu[idx];
 if (item) {
+
 const subTotal = parsePriceNumber(item["Price (UGX)"]) * qty;
 grandTotal += subTotal;
 lines.push("• " + qty + "x " + item["Dish / Drink"] + " = UGX " + subTotal.toLocaleString());
 }
 }
+
 lines.push("-----------------------------------------");
 lines.push("TOTAL BILL: UGX " + grandTotal.toLocaleString() + "");
+
 if (note) lines.push("Room / Table / Location: " + note);
 openWhatsApp(lines.join("\n"));
 }
@@ -378,21 +384,29 @@ openWhatsApp(lines.join("\n"));
 // 4. WhatsApp & Share Helpers
 // =========================================================
 function openWhatsApp(messageText) {
+
 const cleanNumber = String(APP_CONFIG.whatsappNumber).replace(/\D/g, "");
+
 const encodedMsg = encodeURIComponent(messageText);
+
 const waUrl = ["https://", "wa.me/", cleanNumber, "?text=", encodedMsg].join("");
 window.location.href = waUrl;
 }
+
 function bookGeneral() {
 openWhatsApp("Hello " + APP_CONFIG.businessName + ", I would like to make an inquiry/booking.");
 }
+
 function bookItem(title, price) {
 openWhatsApp("Hello " + APP_CONFIG.businessName + ", I am interested in booking: " + title + " (" + price + "). Is it available?");
 }
+
 function shareApp() {
 const shareTitle = APP_CONFIG.businessName;
+
 const shareText = "Check out " + APP_CONFIG.businessName + " (" + APP_CONFIG.locationTag + ") - rooms, gardens, updates & quick booking:";
 const shareUrl = window.location.href;
+
 if (navigator.share) {
 navigator.share({
 title: shareTitle,
@@ -400,55 +414,74 @@ text: shareText,
 url: shareUrl
 }).catch(() => {});
 } else {
+
 const fullMsg = encodeURIComponent(shareText + " " + shareUrl);
+
 const waShare = ["https://", "wa.me/", "?text=", fullMsg].join("");
 window.location.href = waShare;
 }
 }
+
+
 // 5. Navigation & Modal
 function switchTab(viewName, btn) {
 document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
 document.getElementById("view-" + viewName).classList.add("active");
+
 document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
 btn.classList.add("active");
 window.scrollTo(0, 0);
 updateCartUI();
 }
+
 function openArticle(index) {
 const post = appData.blog[index];
 if (!post) return;
+
 const cleanImg = post.ImageURL && post.ImageURL.trim() ? post.ImageURL.trim() : "./event1.jpg";
 const modalImg = document.getElementById("modal-img");
+
 let modalVid = document.getElementById("modal-vid");
+
 if (!modalVid) {
 modalVid = document.createElement("div");
 modalVid.id = "modal-vid";
 modalImg.parentNode.insertBefore(modalVid, modalImg);
 }
+
 if (post.VideoURL) {
 modalVid.innerHTML = getVideoEmbed(post.VideoURL, cleanImg);
+
 modalImg.style.display = "none";
 } else {
 modalVid.innerHTML = "";
 modalImg.src = cleanImg;
 modalImg.style.display = "block";
 }
+
 document.getElementById("modal-date").textContent = post.Date ? new Date(post.Date).toDateString() : "";
+
 document.getElementById("modal-title").textContent = post.Title;
 document.getElementById("modal-body").textContent = post.FullText || post.Summary || "";
 document.getElementById("article-modal").style.display = "block";
 }
+
 function closeModal(e) {
 if (e.target.id === "article-modal") e.target.style.display = "none";
 }
+
+
 // 6. PWA Install Prompt & Service Worker
 window.addEventListener("beforeinstallprompt", (e) => {
 e.preventDefault();
 deferredPrompt = e;
 const instBtn = document.getElementById("install-btn");
+
 if (instBtn) instBtn.style.display = "block";
 });
+
 const installBtnEl = document.getElementById("install-btn");
+
 if (installBtnEl) {
 installBtnEl.addEventListener("click", async () => {
 if (!deferredPrompt) return;
@@ -458,6 +491,7 @@ deferredPrompt = null;
 installBtnEl.style.display = "none";
 });
 }
+
 if ("serviceWorker" in navigator) {
 navigator.serviceWorker.register("sw.js");
 }
