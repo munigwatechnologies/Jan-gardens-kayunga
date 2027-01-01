@@ -165,12 +165,19 @@ function parsePriceNumber(rawPrice) {
 
 function menuCard(item, index) {
   const dish = item["Dish / Drink"] || "Dish";
+
   const rawPrice = item["Price (UGX)"] || "";
+
   const numPrice = parsePriceNumber(rawPrice);
+
   const displayPrice = numPrice > 0 ? "UGX " + numPrice.toLocaleString() : rawPrice;
+
   const cuisine = item["Cuisine / Origin"] ? " • " + item["Cuisine / Origin"] : "";
+
   const notes = item["Dietary / Notes"] ? '<span class="price-tag" style="background:#fef3c7; color:#92400e;">' + item["Dietary / Notes"] + '</span>' : "";
+
   const qty = menuCart[index] || 0;
+
   const cardBorder = qty > 0 ? "border: 2px solid var(--primary); background: #f9fdf9;" : "";
 
   const actionHtml = qty === 0
@@ -206,11 +213,12 @@ function buildMenuPills(items) {
 
 function selectMenuCat(cat, btn) {
   currentMenuCat = cat;
-Use code with caution.
+
 document.querySelectorAll("#menu-pills .pill").forEach(p => p.classList.remove("active"));
 btn.classList.add("active");
 renderFilteredMenu(cat);
 }
+
 function renderFilteredMenu(cat) {
 const allMenu = appData.menu || [];
 
@@ -219,14 +227,20 @@ const html = allMenu
 .filter(function(entry) { return cat === "All" || entry.item.Category === cat; })
 .map(function(entry) { return menuCard(entry.item, entry.idx); })
 .join("");
+
 document.getElementById("all-menu").innerHTML = html;
 }
+
 function updateMenuCart(index, delta) {
+
 menuCart[index] = (menuCart[index] || 0) + delta;
+
 if (menuCart[index] <= 0) delete menuCart[index];
+
 renderFilteredMenu(currentMenuCat);
 updateCartUI();
 }
+
 function ensureCartUIExists() {
 if (!document.getElementById("fg-cart-bar")) {
 const bar = document.createElement("div");
